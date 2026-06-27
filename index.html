@@ -1,0 +1,210 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Mockup Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="app">
+        <aside class="editor" aria-label="Post editor">
+            <div class="editor__head">
+                <div>
+                    <p class="eyebrow">Mockup Studio</p>
+                    <h1>Instagram post generator</h1>
+                </div>
+                <button class="theme-toggle" id="themeToggle" type="button" title="Toggle theme" aria-label="Toggle theme">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2"></path><path d="M12 19v2"></path><path d="M4.22 4.22l1.42 1.42"></path><path d="M18.36 18.36l1.42 1.42"></path><path d="M3 12h2"></path><path d="M19 12h2"></path><path d="M4.22 19.78l1.42-1.42"></path><path d="M18.36 5.64l1.42-1.42"></path><circle cx="12" cy="12" r="4"></circle></svg>
+                </button>
+            </div>
+
+            <form class="form" id="editorForm">
+                <section class="group">
+                    <div class="group-title">Post content</div>
+                    <label>
+                        Post image
+                        <input type="file" id="postImageInput" accept="image/*">
+                    </label>
+                    <label>
+                        Caption
+                        <textarea id="captionInput" placeholder="Write a caption">Happy 25th to you! #birthday #vibes</textarea>
+                    </label>
+                </section>
+
+                <section class="group">
+                    <div class="group-title">Profile details</div>
+                    <div class="field-grid">
+                        <label>
+                            Username
+                            <input type="text" id="usernameInput" value="tripti.goswami_">
+                        </label>
+                        <label>
+                            Location or audio
+                            <input type="text" id="locationInput" value="Original Audio">
+                        </label>
+                    </div>
+                    <label>
+                        Profile picture
+                        <input type="file" id="avatarInput" accept="image/*">
+                    </label>
+                </section>
+
+                <section class="group">
+                    <div class="group-title">Engagement</div>
+                    <div class="field-grid">
+                        <label>
+                            Likes
+                            <input type="text" id="likesInput" value="1,679">
+                        </label>
+                        <label>
+                            Date
+                            <input type="text" id="dateInput" value="September 3, 2025">
+                        </label>
+                    </div>
+                </section>
+
+                <section class="group">
+                    <div class="group-title">Layout</div>
+                    <label>
+                        Image ratio
+                        <select id="ratioInput">
+                            <option value="ratio-square">1:1 square</option>
+                            <option value="ratio-portrait" selected>4:5 portrait</option>
+                            <option value="ratio-landscape">16:9 landscape</option>
+                            <option value="ratio-story">9:16 story</option>
+                        </select>
+                    </label>
+                    <label>
+                        Image fit
+                        <select id="mediaFitInput">
+                            <option value="media-crop" selected>Crop to fill</option>
+                            <option value="media-fit">Fit with black bars</option>
+                        </select>
+                    </label>
+                    <div class="switch-row">
+                        <label class="check">
+                            <input type="checkbox" id="storyRingInput" checked>
+                            Story ring
+                        </label>
+                        <label class="check">
+                            <input type="checkbox" id="arrowsInput">
+                            Carousel arrows
+                        </label>
+                    </div>
+                </section>
+
+                <section class="group">
+                    <div class="group-title">Add comment</div>
+                    <div class="reply-notice" id="replyNotice">
+                        <span>Replying to <strong id="replyName"></strong></span>
+                        <button class="icon-button" id="cancelReply" type="button" title="Cancel reply" aria-label="Cancel reply">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                        </button>
+                    </div>
+                    <div class="field-grid">
+                        <label>
+                            Name
+                            <input type="text" id="commentNameInput" placeholder="Name">
+                        </label>
+                        <label>
+                            Avatar
+                            <input type="file" id="commentAvatarInput" accept="image/*">
+                        </label>
+                    </div>
+                    <label>
+                        Comment
+                        <textarea id="commentTextInput" placeholder="Add a comment"></textarea>
+                    </label>
+                </section>
+            </form>
+
+            <div class="editor__foot">
+                <button class="secondary" id="downloadButton" type="button" title="Download post" aria-label="Download post">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>
+                    Download
+                </button>
+                <button class="primary" form="editorForm" type="submit">Post comment</button>
+            </div>
+        </aside>
+
+        <section class="stage" aria-label="Instagram preview">
+            <article class="mockup">
+                <div class="media ratio-portrait media-crop" id="mediaFrame">
+                    <img id="postImage" alt="Uploaded post preview">
+                    <div class="image-placeholder" id="imagePlaceholder">
+                        Upload an image to build a clean Instagram desktop mockup.
+                    </div>
+                    <div class="nav-arrows" id="navArrows" aria-hidden="true">
+                        <button type="button" aria-label="Previous slide">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+                        </button>
+                        <button type="button" aria-label="Next slide">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="post">
+                    <header class="post-head">
+                        <div class="identity">
+                            <div class="avatar-shell has-ring" id="avatarShell">
+                                <img class="avatar" id="profileAvatar" alt="Profile avatar">
+                            </div>
+                            <div>
+                                <div class="name sync-username">tripti.goswami_</div>
+                                <div class="sub" id="locationOutput">Original Audio</div>
+                            </div>
+                        </div>
+                        <button class="icon-button" type="button" aria-label="Post menu" title="Post menu">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                        </button>
+                    </header>
+
+                    <div class="comments" id="comments">
+                        <div class="comment">
+                            <img class="comment-avatar avatar-sync" alt="Profile avatar">
+                            <div class="comment-body">
+                                <span class="name sync-username">tripti.goswami_</span>
+                                <span class="comment-text" id="captionOutput"></span>
+                                <div class="meta"><span>42w</span></div>
+                            </div>
+                        </div>
+                        <div id="commentList"></div>
+                    </div>
+
+                    <footer>
+                        <div class="actions">
+                            <div class="action-row">
+                                <div class="action-group">
+                                    <button class="icon-button like-button" type="button" aria-label="Like" title="Like">
+                                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"></path></svg>
+                                    </button>
+                                    <button class="icon-button" type="button" aria-label="Comment" title="Comment">
+                                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path></svg>
+                                    </button>
+                                    <button class="icon-button" type="button" aria-label="Share" title="Share">
+                                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+                                    </button>
+                                </div>
+                                <button class="icon-button bookmark-button" type="button" aria-label="Save" title="Save">
+                                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21 12 17 5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                                </button>
+                            </div>
+                            <p class="likes"><span id="likesOutput">1,679</span> likes</p>
+                            <p class="date" id="dateOutput">September 3, 2025</p>
+                        </div>
+                        <div class="composer">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01"></path><path d="M15 9h.01"></path></svg>
+                            <input type="text" placeholder="Add a comment..." aria-label="Add a comment">
+                            <button type="button">Post</button>
+                        </div>
+                    </footer>
+                </div>
+            </article>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
+
